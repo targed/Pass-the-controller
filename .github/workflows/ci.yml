@@ -32,13 +32,13 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r signaling/requirements.txt
-          pip install -r sidecar/requirements.txt
+          pip install -r controller/requirements.txt
 
       - name: Run Signaling Tests
         run: pytest signaling/tests -v
 
       - name: Run Sidecar Protocol Tests
-        run: pytest sidecar/tests -v
+        run: pytest controller/tests -v
 
   build-client:
     name: Compile & Typecheck Electron Client
