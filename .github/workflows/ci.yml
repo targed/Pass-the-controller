@@ -35,10 +35,10 @@ jobs:
           pip install -r controller/requirements.txt
 
       - name: Run Signaling Tests
-        run: pytest signaling/tests -v
+        run: PYTHONPATH=signaling pytest signaling/tests -v
 
       - name: Run Sidecar Protocol Tests
-        run: pytest controller/tests -v
+        run: PYTHONPATH=controller pytest controller/tests -v
 
   build-client:
     name: Compile & Typecheck Electron Client
