@@ -16,7 +16,8 @@ From the project root:
 PYTHONPATH=signaling pytest signaling/tests -v
 
 # 2. Sidecar protocol and deadzone tests
-pytest sidecar/tests -v
+PYTHONPATH=controller pytest controller/tests -v
+PYTHONPATH=. pytest database/tests -v
 
 # 3. Client TypeScript check & Vite production build
 cd client && npm run build && cd ..
@@ -68,7 +69,7 @@ The client detects whether it is running on Windows or Linux and selects the app
    ```
 3. Run the Windows daemon:
    ```bash
-   python sidecar/agent_win.py --port 9876
+   python controller/agent_win.py --port 9876
    ```
 4. Verify by opening Windows **Set up USB game controllers** (`joy.cpl`). When the daemon starts, a new **Xbox 360 Controller for Windows** device will appear in the list with `OK` status.
 
@@ -86,7 +87,7 @@ The client detects whether it is running on Windows or Linux and selects the app
    ```
 3. Run the Linux daemon:
    ```bash
-   python3 sidecar/agent_linux.py --port 9876
+   python3 controller/agent_linux.py --port 9876
    ```
 4. Verify by opening a gamepad utility like `jstest-gtk` or running:
    ```bash
@@ -168,5 +169,5 @@ docker compose -f infra/docker-compose.yml up -d --build signaling
 
 ### Issue: Sidecar "Connection Refused"
 * **Symptom:** Electron top bar shows `Input Daemon: offline`.
-* **Cause:** The background Python sidecar is not running on port 9876.
-* **Fix:** Start `python3 sidecar/agent_mock.py --port 9876` in an open terminal.
+* **Cause:** The background Python controller daemon is not running on port 9876.
+* **Fix:** Start `python3 controller/agent_mock.py --port 9876` in an open terminal.

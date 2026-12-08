@@ -10,8 +10,10 @@
     "infra:up": "docker compose -f infra/docker-compose.yml up -d",
     "infra:down": "docker compose -f infra/docker-compose.yml down",
     "infra:logs": "docker compose -f infra/docker-compose.yml logs -f",
-    "test:signaling": "pytest signaling",
-    "test:sidecar": "pytest sidecar"
+    "test:signaling": "PYTHONPATH=signaling pytest signaling/tests -v",
+    "test:controller": "PYTHONPATH=controller pytest controller/tests -v",
+    "test:database": "PYTHONPATH=. pytest database/tests -v",
+    "test:client": "pnpm --filter client test"
   },
   "keywords": [
     "webrtc",

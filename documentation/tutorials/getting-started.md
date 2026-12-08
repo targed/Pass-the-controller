@@ -78,7 +78,7 @@ In a new terminal window:
 # If you have not created a virtualenv, websockets can be installed locally or via pip:
 pip install websockets
 
-python3 sidecar/agent_mock.py --port 9876
+python3 controller/agent_mock.py --port 9876
 ```
 
 You will see:
@@ -140,7 +140,7 @@ To simulate a game session between two players without needing a second computer
    * Bob's status badge turns green: `INPUT ACTIVE (YOU CONTROL GAME)`.
 
 5. **Test Controller Input Transmission:**
-   * If Bob has a controller plugged in and presses any button (or moves a stick), observe the terminal running `sidecar/agent_mock.py`.
+   * If Bob has a controller plugged in and presses any button (or moves a stick), observe the terminal running `controller/agent_mock.py`.
    * The mock daemon logs incoming frames in real time:
      ```text
      [SIDE-MOCK] Frame #42: Pressed=['A'] Triggers={'LT': 0.0, 'RT': 0.0}

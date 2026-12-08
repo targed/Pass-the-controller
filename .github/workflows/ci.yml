@@ -17,7 +17,7 @@ jobs:
         run: docker compose -f infra/docker-compose.yml config
 
   test-backend-and-sidecar:
-    name: Run Python Tests (Signaling & Sidecar)
+    name: Run Python Tests (Signaling, Controller & Database)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,20 +28,24 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
 
-      - name: Install Signaling Dependencies
+      - name: Install Python Dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r signaling/requirements.txt
           pip install -r controller/requirements.txt
+          pip install -r database/requirements.txt
 
       - name: Run Signaling Tests
         run: PYTHONPATH=signaling pytest signaling/tests -v
 
-      - name: Run Sidecar Protocol Tests
+      - name: Run Controller Protocol Tests
         run: PYTHONPATH=controller pytest controller/tests -v
 
+      - name: Run Database Tests
+        run: PYTHONPATH=. pytest database/tests -v
+
   build-client:
-    name: Compile & Typecheck Electron Client
+    name: Test, Compile & Typecheck Electron Client
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -56,6 +60,10 @@ jobs:
       - name: Install Client Dependencies
         working-directory: client
         run: npm install
+
+      - name: Run Client Unit Tests
+        working-directory: client
+        run: npm test
 
       - name: Typecheck & Build Client
         working-directory: client
