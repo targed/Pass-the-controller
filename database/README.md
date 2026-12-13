@@ -2,13 +2,9 @@
 
 ## Overview
 
-The Pass the Controller database utilizes SQLite and SQLAlchemy to manage application data, user information, settings, known peers, friendships, bans, roles, permissions, and room state.
+The Pass the Controller database utilizes SQLite and SQLAlchemy to manage application data and information pertaining to the user, user settings, known peers, host bans, friends list, roles, permissions, rooms, and room settings.
 
-The database utilizes a repository-based architecture, allowing developers to interact with the database through predefined Python functions without writing SQL queries directly.
-
-Each installation maintains its own local database and supports one local user for the initial MVP.
-
-Real-time game streaming, voice communication, network signaling, and controller input transmission are handled separately from the database.
+The database uses CRUD (Create, Update, Read, Delete) helper functions that will allow the team to use the database without writing raw SQL code.
 
 ## Database Initialization
 
