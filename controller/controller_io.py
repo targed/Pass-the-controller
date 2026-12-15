@@ -40,6 +40,24 @@ BTN_B = 0x2000
 BTN_X = 0x4000
 BTN_Y = 0x8000
 
+BUTTON_NAMES = {
+    BTN_DPAD_UP: "D-Pad Up",
+    BTN_DPAD_DOWN: "D-Pad Down",
+    BTN_DPAD_LEFT: "D-Pad Left",
+    BTN_DPAD_RIGHT: "D-Pad Right",
+    BTN_START: "Start",
+    BTN_BACK: "Back",
+    BTN_LEFT_THUMB: "L3",
+    BTN_RIGHT_THUMB: "R3",
+    BTN_LEFT_SHOULDER: "LB",
+    BTN_RIGHT_SHOULDER: "RB",
+    BTN_GUIDE: "Guide",
+    BTN_A: "A",
+    BTN_B: "B",
+    BTN_X: "X",
+    BTN_Y: "Y",
+}
+
 # Host override: hold LB + RB + Down + A to reclaim control
 HOST_OVERRIDE_INPUT = BTN_LEFT_SHOULDER | BTN_RIGHT_SHOULDER | BTN_DPAD_DOWN | BTN_A
 
@@ -332,6 +350,7 @@ class VirtualControllerHost:
         self._last_seq = -1
         self._last_packet_ts = time.monotonic()
         self._is_neutral = True
+        self._prev_buttons = 0
 
         self.vg = None
         self.pad = None
@@ -381,6 +400,7 @@ class VirtualControllerHost:
             self.pad.reset()
             self.pad.update()
         self._is_neutral = True
+        self._prev_buttons = 0
 
     def on_input_packet(self, sender_id: str, raw_packet: bytes) -> bool:
         """
@@ -411,6 +431,13 @@ class VirtualControllerHost:
             self._last_packet_ts = time.monotonic()
             self._is_neutral = False
 
+            newly_pressed = state.buttons & ~self._prev_buttons
+            self._prev_buttons = state.buttons
+
+            if sender_id != self.host_id and newly_pressed:
+                names = [name for mask, name in BUTTON_NAMES.items() if newly_pressed & mask]
+                print(f"[{sender_id}] Pressed: {', '.join(names)}", flush=True)
+            
             if self.pad is not None:
                 self.pad.reset()
                 for mask, xusb_btn in self._xusb_button_map.items():
