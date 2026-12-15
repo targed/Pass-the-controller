@@ -11,10 +11,7 @@ import time
 from dataclasses import dataclass
 from typing import Optional
 
-# ---------------------------------------------------------------------------
-# 1. Canonical 14-Byte Binary Packet Codec
-# ---------------------------------------------------------------------------
-# Big-endian fixed struct:
+# Packet Structure
 #   seq     : uint16  (0..65535 monotonic packet counter)
 #   buttons : uint16  (16-bit bitmask of standard gamepad buttons)
 #   lx, ly  : int16   (left stick X/Y, -32768..32767, +Y = up)
@@ -88,14 +85,14 @@ class ControllerState:
 
     @classmethod
     def unpack(cls, raw: bytes) -> "ControllerState":
-        if len(raw) != PACKET_SIZE:
+        if (len(raw) != PACKET_SIZE):
             raise ValueError(f"Expected {PACKET_SIZE}-byte packet, got {len(raw)}")
         return cls(*struct.unpack(PACKET_FMT, raw))
 
 
 def is_newer_seq(seq: int, last_seq: int) -> bool:
     """Return True if `seq` is newer than `last_seq` with uint16 wraparound."""
-    if last_seq < 0:
+    if (last_seq < 0):
         return True
     diff = (seq - last_seq) & 0xFFFF
     return 0 < diff < 32768
@@ -183,13 +180,13 @@ class PhysicalControllerReader:
     def _connect_if_available(self) -> bool:
         sdl2 = self.sdl2
         count = sdl2.SDL_NumJoysticks()
-        if count <= 0:
+        if (count <= 0):
             return False
 
         idx = self.device_index if self.device_index < count else 0
-        if sdl2.SDL_IsGameController(idx) == sdl2.SDL_TRUE:
+        if (sdl2.SDL_IsGameController(idx) == sdl2.SDL_TRUE):
             ctrl = sdl2.SDL_GameControllerOpen(idx)
-            if ctrl:
+            if (ctrl):
                 self.controller = ctrl
                 name = "Unknown"
                 controller_name = sdl2.SDL_GameControllerName(ctrl)
@@ -200,7 +197,7 @@ class PhysicalControllerReader:
 
         # Fallback for unbranded / unmapped DirectInput pads
         joy = sdl2.SDL_JoystickOpen(idx)
-        if joy:
+        if (joy):
             self.raw_joystick = joy
             raw_name = sdl2.SDL_JoystickName(joy)
             name = raw_name.decode("utf-8", errors="replace") if raw_name else "Unknown"
@@ -271,15 +268,15 @@ class PhysicalControllerReader:
             if ((raw_idx < num_buttons) and (sdl2.SDL_JoystickGetButton(joy, raw_idx))):
                 buttons |= mask
 
-        if sdl2.SDL_JoystickNumHats(joy) > 0:
+        if (sdl2.SDL_JoystickNumHats(joy) > 0):
             hat = sdl2.SDL_JoystickGetHat(joy, 0)
-            if hat & sdl2.SDL_HAT_UP:
+            if (hat & sdl2.SDL_HAT_UP):
                 buttons |= BTN_DPAD_UP
-            if hat & sdl2.SDL_HAT_DOWN:
+            if (hat & sdl2.SDL_HAT_DOWN):
                 buttons |= BTN_DPAD_DOWN
-            if hat & sdl2.SDL_HAT_LEFT:
+            if (hat & sdl2.SDL_HAT_LEFT):
                 buttons |= BTN_DPAD_LEFT
-            if hat & sdl2.SDL_HAT_RIGHT:
+            if (hat & sdl2.SDL_HAT_RIGHT):
                 buttons |= BTN_DPAD_RIGHT
 
         num_axes = sdl2.SDL_JoystickNumAxes(joy)
@@ -301,14 +298,14 @@ class PhysicalControllerReader:
         sdl2.SDL_JoystickUpdate()
 
         if self.controller is not None:
-            if sdl2.SDL_GameControllerGetAttached(self.controller) != sdl2.SDL_TRUE:
+            if (sdl2.SDL_GameControllerGetAttached(self.controller) != sdl2.SDL_TRUE):
                 sdl2.SDL_GameControllerClose(self.controller)
                 self.controller = None
             else:
                 return self._poll_mapped_controller()
 
         if (self.raw_joystick is not None):
-            if sdl2.SDL_JoystickGetAttached(self.raw_joystick) != sdl2.SDL_TRUE:
+            if (sdl2.SDL_JoystickGetAttached(self.raw_joystick) != sdl2.SDL_TRUE):
                 sdl2.SDL_JoystickClose(self.raw_joystick)
                 self.raw_joystick = None
             else:
