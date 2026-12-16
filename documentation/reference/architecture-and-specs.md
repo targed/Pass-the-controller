@@ -51,7 +51,7 @@ Pass-the-controller/
 │   ├── coturn/
 │   │   └── turnserver.conf        # STUN/TURN configuration
 │   └── docker-compose.yml         # Local dev service orchestration
-├── sidecar/                       # Native Input Injection Micro-Daemon
+├── controller/                    # Native Input Injection Micro-Daemon
 │   ├── agent_linux.py             # Linux /dev/uinput daemon
 │   ├── agent_mock.py              # Cross-platform mock daemon
 │   ├── agent_win.py               # Windows ViGEmBus daemon
@@ -184,9 +184,9 @@ Communication between the Electron app and the native sidecar occurs over local 
 | **Stop Backend Infra** | `docker compose -f infra/docker-compose.yml down` |
 | **Start Frontend Dev Server** | `cd client && npm run dev` |
 | **Run Electron Desktop App** | `cd client && npm start` |
-| **Run Mock Sidecar** | `python3 sidecar/agent_mock.py --port 9876` |
-| **Run Windows Sidecar** | `python sidecar/agent_win.py --port 9876` |
-| **Run Linux Sidecar** | `python3 sidecar/agent_linux.py --port 9876` |
-| **Run All Python Tests** | `PYTHONPATH=signaling pytest signaling/tests -v && pytest sidecar/tests -v` |
+| **Run Mock Controller** | `python3 controller/agent_mock.py --port 9876` |
+| **Run Windows Controller** | `python controller/agent_win.py --port 9876` |
+| **Run Linux Controller** | `python3 controller/agent_linux.py --port 9876` |
+| **Run All Python Tests** | `PYTHONPATH=signaling pytest signaling/tests -v && PYTHONPATH=controller pytest controller/tests -v && PYTHONPATH=. pytest database/tests -v` |
 | **Build Client Bundle** | `cd client && npm run build` |
 | **Build Desktop Installers** | `cd client && npm run package` |
