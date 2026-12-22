@@ -37,10 +37,16 @@ body {
 }
 .popup-content {
 	background: #ee9fff;
+	padding: 15px;
 }
 #create-room-popup:target {
 	display: flex;
 }
 #room-code-popup:target {
 	display: flex;
+}
+#max-users-input {
+	/* TODO: Figure out how to make square without using set pixel values for flexibility */
+	width: 25px;
+	height: 25px;
 }
