@@ -39,17 +39,20 @@ body {
 	background: #ee9fff;
 	padding: 15px;
 }
+#room-code-popup:target {
+	display: flex;
+}
 #create-room-popup:target {
 	display: flex;
 }
-#room-code-popup:target {
-	display: flex;
+#room-code-input {
+	width: 75%;
 }
 #max-users-input {
 	/* TODO: Figure out how to make square without using set pixel values for flexibility */
 	width: 25px;
 	height: 25px;
 }
-#room-code-input {
-	width: 75%;
+#room-name-input {
+	width: 50%;
 }
