@@ -19,32 +19,66 @@
       <!-- TODO: Make buttons redirect to associated pages/open pop-up windows -->
       <!-- note: pop-up windows should not allow user to interact with website behind pop-up until pop-up disappears. -->
       <div id="main-buttons">
-        <div id="enter-room-code" class="main-option">
-          <a href="#room-code">
+        <div id="room-code-button" class="main-option">
+          <a href="#room-code-popup">
             <button type="button">
               <p>Enter Room Code</p>
             </button>
           </a>
         </div>
-        <div id="discover-rooms" class="main-option">
+        <div id="discover-rooms-button" class="main-option">
           <button type="button">
             <p>Discover Rooms</p>
           </button>
         </div>
-        <div id="create-room" class="main-option">
-          <button type="button">
-            <p>Create Room</p>
-          </button>
+        <div id="create-room-button" class="main-option">
+					<a href="#create-room-popup">
+            <button type="button">
+              <p>Create Room</p>
+            </button>
+					</a>
         </div>
       </div>
     </main>
     <!-- popups -->
-    <!-- room code -->
-    <div id="room-code" class="popup">
+		<!-- enter room code -->
+    <div id="room-code-popup" class="popup">
+      <div class="popup-content">
+        <h3>Enter Room Code<h3>
+        <p>
+          <a href="#">Close</a>
+        </p>
+      </div>
+    </div>
+    <!-- create room -->
+    <div id="create-room-popup" class="popup">
       <div class="popup-content">
         <h3>Create Room +</h3>
-        <input type="checkbox" id="public" name="public"/>
-        <label for="public">Publicly Discoverable</label>
+				<div class="option">
+					<input type="text" id="max-users-input" name="max-users">
+					<label for="max-users">Max Users</label>
+				</div>
+				<div class="option">
+					<input type="text" id="room-name-input" name="room-name">
+					<label for="room-name">Name</label>
+				</div>
+				<div class="block-option">
+					<p>Room Type</p>
+					<form>
+						<input type="radio" class="room-type-input" name="room-type" value="normal">
+						<label for="normal">Normal</label>
+						<input type="radio" class="room-type-input" name="room-type" value="ghost">
+						<label for="ghost">Ghost</label>
+					</form>
+				</div>
+				<div class="option">
+					<input type="checkbox" id="publicly-discoverable-input" name="publicly-discoverable"/>
+					<label for="publicly-discoverable">Publicly Discoverable</label>
+				</div>
+				<div class="option">
+					<input type="checkbox" id="anonymous-users-checkbox" name="anonymous-users"/>
+					<label for="anonymous-users">Anonymous Users</label>
+				</div>
         <p>
           <a href="#">Close</a>
         </p>
