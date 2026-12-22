@@ -45,6 +45,7 @@
     <div id="room-code-popup" class="popup">
       <div class="popup-content">
         <h3>Enter Room Code<h3>
+				<input type="text" id="room-code-input" name="room-code">
         <p>
           <a href="#">Close</a>
         </p>
@@ -55,6 +56,7 @@
       <div class="popup-content">
         <h3>Create Room +</h3>
 				<div class="option">
+				<form>
 					<input type="text" id="max-users-input" name="max-users">
 					<label for="max-users">Max Users</label>
 				</div>
@@ -64,12 +66,10 @@
 				</div>
 				<div class="block-option">
 					<p>Room Type</p>
-					<form>
-						<input type="radio" class="room-type-input" name="room-type" value="normal">
-						<label for="normal">Normal</label><br>
-						<input type="radio" class="room-type-input" name="room-type" value="ghost">
-						<label for="ghost">Ghost</label><br>
-					</form>
+					<input type="radio" class="room-type-input" name="room-type" value="normal">
+					<label for="normal">Normal</label><br>
+					<input type="radio" class="room-type-input" name="room-type" value="ghost">
+					<label for="ghost">Ghost</label><br>
 				</div>
 				<div class="option">
 					<input type="checkbox" id="publicly-discoverable-input" name="publicly-discoverable"/>
@@ -79,6 +79,7 @@
 					<input type="checkbox" id="anonymous-users-checkbox" name="anonymous-users"/>
 					<label for="anonymous-users">Anonymous Users</label>
 				</div>
+				</form>
         <p>
           <a href="#">Close</a>
         </p>

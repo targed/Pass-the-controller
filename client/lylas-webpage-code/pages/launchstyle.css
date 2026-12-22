@@ -50,3 +50,6 @@ body {
 	width: 25px;
 	height: 25px;
 }
+#room-code-input {
+	width: 75%;
+}
