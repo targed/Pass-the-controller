@@ -550,7 +550,7 @@ Manages temporary rooms created by users. Rooms are identified by their room IDs
 ### Create
 
 ```python
-def create_room(self, session: Session, ownerPK: bytes, roomName: str) -> Room:
+def create_room(self, session: Session, ownerPK: bytes, roomName: str, roomStatus: str) -> Room:
 ```
 
 Creates a new room using the owner's public key and the specified room name.
@@ -594,7 +594,7 @@ Manages configuration settings associated with existing rooms.
 ### Create
 
 ```python
-def create_roomSettings(self, session: Session, roomID: str) -> RoomSettings:
+def create_roomSettings(self, session: Session, roomID: str, roomStatus: str) -> RoomSettings:
 ```
 
 Creates default room settings for the specified room.
