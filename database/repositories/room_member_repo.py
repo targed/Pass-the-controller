@@ -5,6 +5,7 @@ from database.models.roles import Roles
 from database.models.room_member import RoomMember
 from database.models.room import Room
 from datetime import datetime, timezone
+from database.models.room_settings import RoomSettings
 
 class RoomMemberRepo:
     # Create -----------------------------------------------------------------------
@@ -36,6 +37,20 @@ class RoomMemberRepo:
         if check_for_existing_room is not None:
             raise ValueError("ERROR: create_roomMembership FAILED, user is already a member of the room")
 
+
+        # Check whether the room has reached its maximum capacity
+        query = select(RoomSettings.max_member_limit).where(RoomSettings.room_id == roomID)
+
+        max_capacity = session.scalar(query)
+
+        if max_capacity is None:
+            raise ValueError("ERROR: create_roomMembership() FAILED, room settings do not exist")
+
+        current_capacity = self.get_memberCount(session, roomID)
+
+        if current_capacity >= max_capacity:
+            raise ValueError( f"ERROR: create_roomMembership() FAILED, room is full " f"({current_capacity}/{max_capacity})"
+    )
 
 
         

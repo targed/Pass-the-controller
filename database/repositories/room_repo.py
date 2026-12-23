@@ -8,7 +8,7 @@ from uuid import uuid4
 class RoomRepo:
     # Create -----------------------------------------------------------------------
     
-    def create_room(self, session: Session, ownerPK: bytes, roomName: str) -> Room:
+    def create_room(self, session: Session, ownerPK: bytes, roomName: str, roomStatus: str) -> Room:
 
         if not isinstance(ownerPK, bytes) or not ownerPK:
             raise ValueError("ERROR: create_room() FAILED, invalid owner public key")
@@ -24,7 +24,7 @@ class RoomRepo:
         session.flush()
 
         settings = RoomSettingsRepo()
-        settings.create_roomSettings(session, rid)
+        settings.create_roomSettings(session, rid, roomStatus)
 
 
         return newRoom

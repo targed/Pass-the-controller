@@ -57,7 +57,7 @@ def test_room_room_settings_and_room_member_repos(db_session):
     member_repo = RoomMemberRepo()
 
     roles.create_role(db_session, "PLAYER")
-    room = room_repo.create_room(db_session, b"host-pk", "Friday Night")
+    room = room_repo.create_room(db_session, b"host-pk", "Friday Night", "PUBLIC")
     db_session.commit()
 
     assert len(room_repo.get_allRooms(db_session)) == 1
@@ -65,7 +65,7 @@ def test_room_room_settings_and_room_member_repos(db_session):
     assert room_repo.get_roomByID(db_session, "NONEXISTENT") is None
 
     # Room settings auto-created or explicitly queried
-    assert settings_repo.get_maxMemberLimit(db_session, room.room_id) == 10
+    assert settings_repo.get_maxMemberLimit(db_session, room.room_id) == 15
     assert settings_repo.get_isOpen(db_session, room.room_id) == 1
     settings_repo.update_maxMemberLimit(db_session, room.room_id, 8)
     db_session.commit()
