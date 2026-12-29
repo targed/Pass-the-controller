@@ -1,0 +1,11 @@
+html {
+	height: 100%;
+	background: linear-gradient(#3a2791, #12114b)
+}
+#title {
+	padding-left: 10%;
+	color: #ee9fff;
+}
+#room-list {
+	padding-left: 10%;
+}
